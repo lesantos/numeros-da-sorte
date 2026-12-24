@@ -18,15 +18,16 @@ li{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font
 small{display:block;margin-top:12px;opacity:.85;overflow-wrap:normal}
 main{max-width:1400px;margin:auto;width:100%}
 .topo{text-align:center;max-width:1100px;margin:0 auto}
-.corpo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px 48px;align-items:start;margin-top:8px}
-.controles,.resultado{min-width:0}
-.esperando{border:2px dashed var(--ouro);border-radius:16px;padding:24px;opacity:.9}
+.corpo{display:block;max-width:1000px;margin:24px auto 0}
+.controles{min-width:0;max-width:1000px;margin:0 auto}
+.esperando{border:2px dashed var(--ouro);border-radius:16px;padding:24px;opacity:.9;margin-top:16px}
 .esperando .trevo{font-size:44px}
 .esperando p{margin:8px 0 0}
 main:has(#res[hidden]) .esperando{display:block}
 main:has(#res:not([hidden])) .esperando{display:none}
 #sal{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;white-space:nowrap}
-@media(max-width:1200px){.corpo{grid-template-columns:1fr;gap:24px}.topo{max-width:none}}
+#res{margin-top:16px}
+@media(max-width:1200px){.topo{max-width:none}}
 </style></head><body><main>
 <div class="topo">
 <div class="trevo" aria-hidden="true">🍀</div>
@@ -38,14 +39,12 @@ main:has(#res:not([hidden])) .esperando{display:none}
 <fieldset><legend>Intervalo</legend>de <input id="min" type="number" inputmode="numeric" value="1" aria-label="Número inicial"> a <input id="max" type="number" inputmode="numeric" value="60" aria-label="Número final"></fieldset>
 <fieldset><legend>Quantos números?</legend><div id="qtd"></div></fieldset>
 <button id="ir" type="button">Tirar do <span>CU</span></button>
-<small>“CU” no botão: <a href="https://random.colorado.edu" target="_blank" rel="noopener">random.colorado.edu</a></small>
-<p id="aviso" role="status"></p>
-</div>
-<div class="resultado">
 <div class="esperando"><div class="trevo" aria-hidden="true">🍀</div><p>Clique em “Tirar do CU” para ver o resultado.</p></div>
 <section id="res" hidden><ul id="bolas"></ul><button id="copiar" type="button">Copiar números</button>
 <p><a id="beacon" target="_blank" rel="noopener"></a> (<span id="quando"></span>)</p>
 <small>Tempero pessoal deste sorteio, para cada pessoa receber números diferentes: <span id="sal"></span></small></section>
+<small>“CU” no botão: <a href="https://random.colorado.edu" target="_blank" rel="noopener">random.colorado.edu</a></small>
+<p id="aviso" role="status"></p>
 <small>Brincadeira entre amigos. Nenhum número aumenta a chance de ganhar.</small>
 </div>
 </div>
